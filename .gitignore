@@ -6,6 +6,7 @@ my_*
 .dbt/
 .ssh/
 download_data/
+_proposed_sql/
 
 # Environments
 venv_dbt_port/
