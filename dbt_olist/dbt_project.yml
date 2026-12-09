@@ -20,6 +20,10 @@ models:
       +schema: staging # Routes target schema to OLIST_DEV.STAGING
       +materialized: view # Materializes models as lightweight Views
 
+    intermediate:
+      +schema: intermediate
+      +materialized: view
+
     marts:
       logistics:
         +schema: marts_logistics # Routes target schema to OLIST_DEV.MARTS_LOGISTICS
