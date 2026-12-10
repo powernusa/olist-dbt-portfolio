@@ -1,0 +1,91 @@
+version: 2
+
+models:
+  - name: fct_payment_schedule
+    description: >
+      Unified installment-level payment schedule combining single-payment orders
+      and recursively expanded multi-installment plans, enriched with order metadata
+      and cash-inflow classification.
+    config:
+      contract:
+        enforced: true
+    columns:
+      - name: order_id
+        data_type: varchar
+        description: Foreign key to the customer order.
+        constraints:
+          - type: not_null
+        data_tests:
+          - not_null
+
+      - name: customer_id
+        data_type: varchar
+        description: Unique customer identifier associated with the order.
+        constraints:
+          - type: not_null
+        data_tests:
+          - not_null
+
+      - name: order_status
+        data_type: varchar
+        description: Current lifecycle status of the order (e.g., delivered, canceled).
+        constraints:
+          - type: not_null
+        data_tests:
+          - not_null
+
+      - name: payment_sequential
+        data_type: integer
+        description: Sequence number of the payment method used on the order.
+        constraints:
+          - type: not_null
+        data_tests:
+          - not_null
+
+      - name: payment_type
+        data_type: varchar
+        description: Payment method used (credit_card, boleto, voucher, debit_card).
+        constraints:
+          - type: not_null
+        data_tests:
+          - not_null
+
+      - name: installment_number
+        data_type: integer
+        description: Installment index (1 for single payments, 1..N for split installments).
+        constraints:
+          - type: not_null
+        data_tests:
+          - not_null
+
+      - name: total_installments
+        data_type: integer
+        description: Total number of installments for the payment (minimum 1).
+        constraints:
+          - type: not_null
+        data_tests:
+          - not_null
+
+      - name: installment_amount
+        data_type: numeric(16,2)
+        description: Expected payment amount for this specific installment.
+        constraints:
+          - type: not_null
+        data_tests:
+          - not_null
+
+      - name: expected_payment_date
+        data_type: date
+        description: Projected due date for this installment.
+        constraints:
+          - type: not_null
+        data_tests:
+          - not_null
+
+      - name: is_cash_inflow
+        data_type: boolean
+        description: True for direct cash/card inflows (credit_card, boleto, debit_card); false for vouchers.
+        constraints:
+          - type: not_null
+        data_tests:
+          - not_null
