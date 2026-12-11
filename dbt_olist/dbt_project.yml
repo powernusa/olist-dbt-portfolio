@@ -28,4 +28,6 @@ models:
       logistics:
         +schema: marts_logistics # Routes target schema to OLIST_DEV.MARTS_LOGISTICS
         +materialized: table # Materializes models as physical Tables for fast querying
-
+      finance:
+        +schema: marts_finance
+        +materialized: table
